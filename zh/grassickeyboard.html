@@ -20,8 +20,8 @@
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -30,12 +30,15 @@
 
     <div class="mobile-menu" id="mobileMenu">
         <a href="/zh/">项目 <span style="font-size:0.8em;">▾</span></a>
-        <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
         <a href="/zh/about.html">关于</a>
+        <div class="auth-area" style="margin-top: 15px;">
+            <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button></div>
+        </div>
     </div>
 
-    <!-- 电脑端顶部导航（完美对齐版） -->
+    <!-- 电脑端顶部导航（全横排） -->
     <div class="sidebar">
+        <!-- 左侧：Logo + 项目 + 关于 -->
         <div class="nav-left">
             <a href="/zh/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
             <div class="dropdown">
@@ -48,6 +51,7 @@
             <a href="/zh/about.html" class="nav-link">关于</a>
         </div>
 
+        <!-- 右侧：注册 + 语言 -->
         <div class="nav-right">
             <div class="auth-area">
                 <button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button>
@@ -55,8 +59,8 @@
             <div class="sidebar-lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
         </div>
