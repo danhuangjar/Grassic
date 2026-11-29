@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grassic Keyboard | 轻盈、极速的开源输入法</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
     <style>
         .feature-list { list-style: none; padding: 0; margin-top: 20px; }
@@ -11,24 +13,28 @@
     </style>
 </head>
 <body>
+    <!-- 手机端导航 -->
     <div class="mobile-header">
         <a href="/zh/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
         <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
-                <div class="lang-dropdown"><a href="/en/grassickeyboard.html" style="border:none;color:#43961c;font-weight:bold;">English</a><a href="/ru/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">Русский</a></div>
+                <div class="lang-dropdown">
+                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
         </div>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="/zh/">项目</a>
+        <a href="/zh/">项目 <span style="font-size:0.8em;">▾</span></a>
+        <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
         <a href="/zh/about.html">关于</a>
     </div>
 
-    
-    <-  : 电脑端顶部导航（全横排） -->
+    <!-- 电脑端顶部导航（完美对齐版） -->
     <div class="sidebar">
         <div class="nav-left">
             <a href="/zh/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
@@ -39,7 +45,7 @@
                     <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
                 </div>
             </div>
-            <a href="/zh/about.html" class="nav-link active">关于</a>
+            <a href="/zh/about.html" class="nav-link">关于</a>
         </div>
 
         <div class="nav-right">
@@ -56,32 +62,33 @@
         </div>
     </div>
 
-                <a href="/zh/about.html" class="nav-link">关于</a>
-            </div>
-        </div>
-        <div class="sidebar-lang-wrapper">
-            <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
-            <div class="lang-dropdown"><a href="/en/grassickeyboard.html" style="border:none;color:#43961c;font-weight:bold;">English</a><a href="/ru/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">Русский</a></div>
-        </div>
-    </div>
-
+    <!-- 主内容区 -->
     <div class="content">
         <div class="hero-section">
             <h1 class="title-large">Grassic Keyboard</h1>
             <div class="title-small">轻盈、极速的独立开源输入法</div>
         </div>
+        
         <div class="text-section">
             <p>Grassic Keyboard 是由 Grassic 完全从零开始构建的输入法。我们抛弃了臃肿的云端联想和历史包袱，专注于纯粹的打字体验与极低的资源占用。</p>
+            
             <ul class="feature-list">
                 <li>极致轻量：极低的内存占用与安装包体积</li>
                 <li>极速响应：告别卡顿，每一次击键都如丝般顺滑</li>
                 <li>隐私安全：无需联网，词库完全保存在本地</li>
                 <li>开源免费：代码完全公开，欢迎社区共建</li>
             </ul>
-             <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank"><img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;"></a>
+
+            <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank">
+                <img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
+            </a>
         </div>
-        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. All rights reserved.</div>
+
+        <div class="footer" style="margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; text-align: center;">
+            <div class="footer-bottom">&copy; 2026 Grassic. All rights reserved.</div>
+        </div>
     </div>
+
     <script>
         window.toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('active');
         window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };
