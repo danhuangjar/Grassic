@@ -89,3 +89,29 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
     }
     .footer { margin-top: 60px; padding-top: 30px; text-align: center; }
 }
+
+/* 电脑端：将顶部导航栏高度略微缩小，让底部的绿线往上移 */
+@media (min-width: 769px) {
+    .sidebar {
+        height: 60px !important; /* 原本是 70px，缩小 10px，绿线就上移了 */
+    }
+    /* 同步微调内部元素的位置，防止错位 */
+    .brand-logo { margin-top: 2px !important; }
+    .content .auth-bar { top: 13px !important; }
+    .sidebar-lang-wrapper { top: 12px !important; }
+    .content { margin-top: 100px !important; } /* 正文也稍微往上提一点，适应新高度 */
+}
+
+/* 手机端：同理，稍微缩小顶部栏高度 */
+@media (max-width: 768px) {
+    .mobile-header {
+        height: 55px !important; /* 原本是 60px */
+    }
+}
+
+/* 手机端：温和微调顶部高度 */
+@media (max-width: 768px) {
+    .mobile-header {
+        height: 58px !important; /* 原本是 60px，只缩 2px */
+    }
+}
