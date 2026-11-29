@@ -246,3 +246,38 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         /* 如果觉得上下触碰面积也不够，可以加 padding-top/bottom */
     }
 }
+
+/* ===== 修复：将按钮高度严格限制在导航栏内 ===== */
+@media (min-width: 769px) {
+    /* 1. 让导航栏本身变成弹性盒子，方便子元素对齐 */
+    .sidebar {
+        display: flex !important;
+        align-items: center !important; /* 确保内部元素垂直居中 */
+        height: 70px !important;        /* 固定高度 */
+        overflow: hidden !important;    /* 超出部分直接切掉 */
+    }
+
+    /* 2. 左侧容器也保持完全居中 */
+    .sidebar > div:nth-child(1) {
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important;
+    }
+
+    /* 3. 按钮容器高度撑满 */
+    .top-nav-links {
+        display: flex !important;
+        height: 100% !important;
+    }
+
+    /* 4. 按钮本身高度限制在 100%，去掉多余的边距 */
+    .sidebar .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important; 
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important; /* 确保 padding 算在高度内 */
+    }
+}
