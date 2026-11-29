@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Grassic Keyboard | Ввод текста с открытым исходным кодом</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grassic Keyboard | 轻盈、极速的开源输入法</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
     <style>
         .feature-list { list-style: none; padding: 0; margin-top: 20px; }
@@ -11,55 +13,86 @@
     </style>
 </head>
 <body>
+    <!-- 手机端导航 -->
     <div class="mobile-header">
         <a href="/ru/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
         <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
-                <div class="lang-dropdown"><a href="/zh/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">中文</a><a href="/ru/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">Русский</a></div>
+                <div class="lang-dropdown">
+                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
         </div>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="/ru/">Project</a>
-        <a href="/ru/about.html">About</a>
+        <a href="javascript:void(0);">项目 <span style="font-size:0.8em;">▾</span></a>
+        <a href="/ru/about.html">О нас</a>
+        <div class="auth-area" style="margin-top: 15px;">
+            <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">Войти / Регистрация</button></div>
+        </div>
     </div>
 
+    <!-- 电脑端顶部导航（全横排） -->
     <div class="sidebar">
-        <div>
+        <!-- 左侧：Logo + 项目 + 关于 -->
+        <div class="nav-left">
             <a href="/ru/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="top-nav-links">
-                <div class="dropdown"><a href="/ru/" class="nav-link">Project <span style="font-size:0.8em;">▾</span></a>
-                    <div class="dropdown-content"><a href="/ru/">Grassic OS</a><a href="/ru/keyboard.html">Grassic Keyboard</a></div>
+            <div class="dropdown">
+                <a href="/ru/" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
+                <div class="dropdown-content">
+                    <a href="/ru/">Grassic OS</a>
+                    <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
                 </div>
-                <a href="/ru/about.html" class="nav-link">About</a>
+            </div>
+            <a href="/ru/about.html" class="nav-link">О нас</a>
+        </div>
+
+        <!-- 右侧：注册 + 语言 -->
+        <div class="nav-right">
+            <div class="auth-area">
+                <button onclick="window.location.href='/zh/auth.html'">Войти / Регистрация</button>
+            </div>
+            <div class="sidebar-lang-wrapper">
+                <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
+                <div class="lang-dropdown">
+                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                </div>
             </div>
         </div>
-        <div class="sidebar-lang-wrapper">
-            <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
-            <div class="lang-dropdown"><a href="/zh/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">中文</a><a href="/ru/keyboard.html" style="border:none;color:#43961c;font-weight:bold;">Русский</a></div>
-        </div>
     </div>
 
+    <!-- 主内容区 -->
     <div class="content">
         <div class="hero-section">
             <h1 class="title-large">Grassic Keyboard</h1>
             <div class="title-small">Легкий и быстрый метод ввода с открытым исходным кодом.</div>
         </div>
+        
         <div class="text-section">
             <p>Созданная с нуля, Grassic Keyboard отказывается от раздутых облачных прогнозов. Она ориентирована исключительно на удобство ввода и низкое потребление ресурсов.</p>
+            
             <ul class="feature-list">
                 <li>Чрезвычайно легкий, минимальное потребление памяти</li>
                 <li>Молниеносный отклик без задержек</li>
                 <li>Конфиденциальность: 100% локально, интернет не требуется</li>
                 <li>Бесплатно и с открытым исходным кодом навсегда</li>
             </ul>
-             <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank"><img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;"></a>
+
+            <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank">
+                <img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
+            </a>
         </div>
-        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. All rights reserved.</div>
+
+        <div class="footer" style="margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; text-align: center;">
+            <div class="footer-bottom">&copy; 2026 Grassic. All rights reserved.</div>
+        </div>
     </div>
+
     <script>
         window.toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('active');
         window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };

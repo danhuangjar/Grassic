@@ -114,3 +114,38 @@ p { margin-bottom: 24px; font-size: 1.05rem; color: #222; }
         margin-top: 15px !important;   /* 往下移 */
     }
 }
+
+/* ===== 修复 Logo 位置和语言下拉框 ===== */
+@media (min-width: 769px) {
+    /* Logo 往上提一点点，往左移 */
+    .brand-logo {
+        margin-top: 6px !important; 
+        margin-left: -15px !important;
+    }
+}
+
+/* 强制手机端语言下拉框绝对定位在图标下方 */
+.mobile-header .lang-wrapper {
+    position: relative !important;
+}
+.mobile-header .lang-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    margin-top: 10px !important;
+}
+
+/* 强制电脑端语言下拉框绝对定位在图标上方 */
+@media (min-width: 769px) {
+    .sidebar-lang-wrapper {
+        position: relative !important;
+    }
+    .sidebar-lang-wrapper .lang-dropdown {
+        position: absolute !important;
+        top: auto !important;
+        bottom: 100% !important;
+        left: 0 !important;
+        margin-bottom: 10px !important;
+    }
+}
