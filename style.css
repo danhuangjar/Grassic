@@ -211,3 +211,16 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         padding-top: 4px !important; /* 让文字在色块里微微靠下，和 Logo 保持视觉对齐 */
     }
 }
+
+/* ===== 修复：Logo与按钮的间距对称 ===== */
+@media (min-width: 769px) {
+    /* 1. 让项目按钮与 Logo 的距离，对齐 Logo 距左侧边框的距离 (40px) */
+    .top-nav-links {
+        margin-left: 40px !important; 
+    }
+
+    /* 2. Logo 保持轻微下移，视觉更平衡 */
+    .brand-logo {
+        margin-top: 5px !important; 
+    }
+}
