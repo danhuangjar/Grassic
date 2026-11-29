@@ -27,13 +27,35 @@
         <a href="/zh/about.html">关于</a>
     </div>
 
+    
+    <-  : 电脑端顶部导航（全横排） -->
     <div class="sidebar">
-        <div>
+        <div class="nav-left">
             <a href="/zh/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="top-nav-links">
-                <div class="dropdown"><a href="/zh/" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
-                    <div class="dropdown-content"><a href="/zh/">Grassic OS</a><a href="/zh/keyboard.html">Grassic Keyboard</a></div>
+            <div class="dropdown">
+                <a href="/zh/" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
+                <div class="dropdown-content">
+                    <a href="/zh/">Grassic OS</a>
+                    <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
                 </div>
+            </div>
+            <a href="/zh/about.html" class="nav-link active">关于</a>
+        </div>
+
+        <div class="nav-right">
+            <div class="auth-area">
+                <button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button>
+            </div>
+            <div class="sidebar-lang-wrapper">
+                <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
+                <div class="lang-dropdown">
+                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
                 <a href="/zh/about.html" class="nav-link">关于</a>
             </div>
         </div>
