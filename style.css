@@ -231,3 +231,18 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         margin-top: 10px !important; /* 数值越大越靠下，你可以自己微调 */
     }
 }
+
+/* ===== 电脑端微调：按钮向左移，并扩大触碰面积 ===== */
+@media (min-width: 769px) {
+    /* 1. 整体导航块向左移 */
+    .top-nav-links {
+        margin-left: 15px !important; /* 数值调小，就往左移 */
+    }
+
+    /* 2. 扩大每个按钮的触碰面积（左右内边距加大） */
+    .sidebar .nav-link {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+        /* 如果觉得上下触碰面积也不够，可以加 padding-top/bottom */
+    }
+}
