@@ -224,3 +224,10 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         margin-top: 5px !important; 
     }
 }
+
+/* ===== 电脑端：把 Logo 稍微往下压 ===== */
+@media (min-width: 769px) {
+    .brand-logo {
+        margin-top: 10px !important; /* 数值越大越靠下，你可以自己微调 */
+    }
+}
