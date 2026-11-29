@@ -106,3 +106,11 @@ p { margin-bottom: 24px; font-size: 1.05rem; color: #222; }
         height: 100% !important;
     }
 }
+
+/* ===== 电脑端专属：Logo 左下角微调 ===== */
+@media (min-width: 769px) {
+    .brand-logo {
+        margin-left: -15px !important; /* 往左移 */
+        margin-top: 15px !important;   /* 往下移 */
+    }
+}
