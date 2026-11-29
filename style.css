@@ -193,3 +193,21 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         color: #327513 !important;
     }
 }
+
+/* ===== 电脑端微调：Logo下移，按钮右移 ===== */
+@media (min-width: 769px) {
+    /* 1. Logo 往下移动 */
+    .brand-logo {
+        margin-top: 8px !important; /* 往下 8 像素，可自己改数值 */
+    }
+
+    /* 2. 项目/关于按钮往右移动（增加左侧内边距） */
+    .top-nav-links {
+        margin-left: 50px !important; /* 整体往右推 50 像素，可自己改数值 */
+    }
+
+    /* 3. 补偿按钮往右移后，色块高度的对齐问题 */
+    .sidebar .nav-link {
+        padding-top: 4px !important; /* 让文字在色块里微微靠下，和 Logo 保持视觉对齐 */
+    }
+}
