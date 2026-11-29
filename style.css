@@ -1,36 +1,12 @@
 @font-face {
     font-family: 'Inter';
     src: url('/Inter.woff2') format('woff2');
-    font-weight: 100 900; /* 支持可变字重*/
+    font-weight: 100 900;
     font-display: swap;
 }
-
-body, html { 
-    margin: 0; padding: 0; background-color: #dcedc8; color: #333; 
-    /*  核心混排逻辑：优先用 Inter，中文用苹果/微软系统字体，实在不行用霞鹜兜底 */
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'LXGW Neo XiHei', sans-serif; 
-    line-height: 1.8; font-weight: 300; /* 全局使用细体，解决太粗的问题 */
-}
+body, html { margin: 0; padding: 0; background-color: #dcedc8; color: #333; font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; font-weight: 300; }
 a { color: #43961c; text-decoration: none; font-weight: 400; }
 a:hover { opacity: 0.8; }
-
-/* 基础文字 */
-.title-large { color: #43961c; font-size: 4.5rem; font-weight: 500; margin: 0 0 10px 0; line-height: 1.1; }
-.title-small { font-size: 1.2rem; color: #555; font-weight: 300; margin-bottom: 40px; }
-p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-weight: 300; word-wrap: break-word; }
-.footer { margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; font-size: 0.85rem; color: #666; }
-.footer-content { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-.footer-bottom { text-align: center; color: #888; font-size: 0.75rem; border-top: 1px dashed #c5e1a5; padding-top: 15px; }
-
-/* 按钮与语言 */
-.auth-area button { padding: 6px 16px; background-color: #43961c; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 400; }
-.nav-link { font-weight: 400; font-size: 1.05rem; color: #333; border: none; }
-.nav-link.active { color: #327513; font-weight: 500; }
-.lang-wrapper { position: relative; }
-.lang-trigger { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; cursor: pointer; }
-.lang-svg-icon { width: 24px; height: 24px; }
-.lang-dropdown { display: none; position: absolute; background-color: #dcedc8; border: 2px solid #43961c; border-radius: 4px; padding: 12px; z-index: 2000; flex-direction: column; gap: 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.lang-dropdown.show { display: flex; }
 
 /* ======= 手机端 ======= */
 .mobile-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; height: 60px; position: sticky; top: 0; z-index: 1000; background-color: #dcedc8; border-bottom: 2px solid #43961c; }
@@ -42,400 +18,53 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
 .mobile-menu a:last-child { border-bottom: none; }
 .mobile-menu .auth-area { display: block; width: 100%; margin-top: 10px; }
 .mobile-menu .auth-area button { width: 100%; padding: 12px; font-size: 1.1rem; font-weight: 500; background-color: #43961c; color: white; border-radius: 4px; border: none; }
-
-/* 手机端正文 */
 .sidebar { display: none; }
 .content { padding: 30px 20px; box-sizing: border-box; }
-.title-large { font-size: 3rem; }
-.content .auth-bar { display: none !important; }
+.title-large { font-size: 3rem; color: #43961c; margin: 0; font-weight: 500; }
+.title-small { font-size: 1.1rem; color: #555; margin-bottom: 40px; }
+p { margin-bottom: 24px; font-size: 1.05rem; color: #222; }
+.footer { margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; font-size: 0.85rem; color: #666; text-align: center; }
+.lang-wrapper { position: relative; }
+.lang-trigger { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; cursor: pointer; }
+.lang-svg-icon { width: 24px; height: 24px; }
+.lang-dropdown { display: none; position: absolute; background-color: #dcedc8; border: 2px solid #43961c; border-radius: 4px; padding: 12px; z-index: 2000; flex-direction: column; gap: 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.lang-dropdown.show { display: flex; }
+.mobile-header .lang-dropdown { top: 100%; right: 0; margin-top: 10px; }
 
-/* ======= 电脑端 ======= */
+/* ======= 电脑端 (完美 Flex 横排) ======= */
 @media (min-width: 769px) {
     .mobile-header, .mobile-menu { display: none; }
-    
-    /* 顶部导航条 */
+
     .sidebar { 
         display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
-        width: 100%; height: 70px; border-bottom: 2px solid #43961c; 
+        width: 100%; height: 60px; border-bottom: 2px solid #43961c; 
         padding: 0 40px; box-sizing: border-box; background-color: #dcedc8; 
-        position: fixed; top: 0; left: 0; z-index: 1000;
+        position: fixed; top: 0; left: 0; z-index: 1000; overflow: visible !important;
     }
-    .sidebar > div:nth-child(1) { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 30px !important; }
-    .brand-logo { width: 45px !important; margin-top: 6px !important; margin-left: -15px !important; }
-    .nav-link { padding: 0 !important; margin: 0 !important; background: transparent !important; }
 
-    /* 电脑端注册按钮钉在右上角 */
-    .content .auth-bar { 
-        display: flex !important; position: fixed !important; top: 18px !important; right: 100px !important; margin: 0 !important; z-index: 1001 !important; 
-    }
-    .sidebar-lang-wrapper { position: fixed !important; top: 17px !important; right: 40px !important; z-index: 1001 !important; }
-    .sidebar-lang-wrapper .lang-dropdown { top: 100%; right: 0; left: auto; margin-top: 15px; }
+    /* 左侧导航组 */
+    .nav-left { display: flex !important; align-items: center !important; height: 100% !important; gap: 40px !important; }
+    .brand-logo { width: 45px !important; margin: 0 !important; }
+    .nav-link { padding: 0 !important; margin: 0 !important; background: transparent !important; font-size: 1.1rem; font-weight: 400; display: flex; align-items: center; height: 100%; }
+    .nav-link:hover { background-color: rgba(67, 150, 28, 0.15) !important; color: #327513 !important; }
 
-    /* 经典上下结构，自动换行 */
-    .content { 
-        margin: 120px auto 0 !important; padding: 0 40px !important; max-width: 900px; display: block; box-sizing: border-box; 
-    }
-    .hero-section { margin-bottom: 40px; }
+    /* 右侧按钮组 */
+    .nav-right { display: flex !important; align-items: center !important; gap: 20px !important; }
+    .auth-area button { padding: 6px 16px !important; background-color: #43961c !important; color: white !important; border: none !important; border-radius: 4px !important; font-weight: 400 !important; cursor: pointer; font-size: 1rem !important; }
+    .auth-area button:hover { background-color: #327513 !important; }
+
+    /* 下拉菜单逻辑 */
+    .dropdown { position: relative; height: 100%; display: flex; align-items: center; }
+    .dropdown-content { display: none; position: absolute; top: 100%; left: 0; background-color: #dcedc8; min-width: 180px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 2000; border: 2px solid #43961c; border-top: none; }
+    .dropdown-content a { color: #333; padding: 12px 16px; text-decoration: none; display: block; border-bottom: 1px solid rgba(67,150,28,0.2); }
+    .dropdown-content a:hover { background-color: #c5e1a5; color: #43961c; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* 主内容区 */
+    .content { margin: 100px auto 0 !important; padding: 0 40px !important; max-width: 900px; box-sizing: border-box; }
     .hero-section .title-large { font-size: 4.5rem; margin: 0 0 15px 0; }
-    .hero-section .title-small { font-size: 1.3rem; margin-bottom: 0; }
-    
-    .text-section p { 
-        font-size: 1.15rem; line-height: 2.2; margin-bottom: 30px; word-wrap: break-word; white-space: normal;
-    }
-    .text-section a.main-link { 
-        display: inline-block !important; background-color: transparent !important; color: #43961c !important;
-        padding: 0 !important; border-radius: 0 !important; text-decoration: underline !important;
-        font-size: 1.15rem !important; font-weight: 400 !important; margin-top: 20px !important;
-    }
+    .hero-section .title-small { font-size: 1.3rem; margin-bottom: 40px; }
+    .text-section p { font-size: 1.15rem; line-height: 2; margin-bottom: 30px; }
+    .text-section a.main-link { display: inline-block !important; background-color: transparent !important; color: #43961c !important; padding: 0 !important; border-radius: 0 !important; text-decoration: underline !important; font-size: 1.15rem !important; font-weight: 400 !important; }
     .footer { margin-top: 60px; padding-top: 30px; text-align: center; }
-}
-
-/* 电脑端：将顶部导航栏高度略微缩小，让底部的绿线往上移 */
-@media (min-width: 769px) {
-    .sidebar {
-        height: 60px !important; /* 原本是 70px，缩小 10px，绿线就上移了 */
-    }
-    /* 同步微调内部元素的位置，防止错位 */
-    .brand-logo { margin-top: 2px !important; }
-    .content .auth-bar { top: 13px !important; }
-    .sidebar-lang-wrapper { top: 12px !important; }
-    .content { margin-top: 100px !important; } /* 正文也稍微往上提一点，适应新高度 */
-}
-
-/* 手机端：同理，稍微缩小顶部栏高度 */
-@media (max-width: 768px) {
-    .mobile-header {
-        height: 55px !important; /* 原本是 60px */
-    }
-}
-
-/* 手机端：温和微调顶部高度 */
-@media (max-width: 768px) {
-    .mobile-header {
-        height: 58px !important; /* 原本是 60px，只缩 2px */
-    }
-}
-
-/* 电脑端：鼠标移上去整个方块变深 */
-@media (min-width: 769px) {
-    /* 1. 给导航链接设置撑满高度，去掉多余的圆角和下划线 */
-    .sidebar .nav-link {
-        display: flex !important;
-        align-items: center !important;
-        height: 100% !important;
-        padding: 0 20px !important; /* 左右留出内边距，让色块看起来像个方块 */
-        border-radius: 0 !important; /* 去掉圆角，变成直角方块 */
-        border-bottom: none !important; /* 去掉原来的绿色下划线 */
-        transition: background-color 0.2s ease; /* 平滑过渡 */
-        text-decoration: none;
-    }
-
-    /* 2. 鼠标悬浮时背景变深（用你主题色的深色版） */
-    .sidebar .nav-link:hover {
-        background-color: rgba(67, 150, 28, 0.15) !important; /* 浅绿色半透明，填满整个方块 */
-        color: #327513 !important; /* 字体也变深一点 */
-    }
-
-    /* 3. 针对当前选中的（active）状态 */
-    .sidebar .nav-link.active {
-        background-color: rgba(67, 150, 28, 0.2) !important; /* 当前页面背景更深一点 */
-        color: #327513 !important;
-        border-bottom: none !important; /* 去掉之前的边框 */
-    }
-}
-
-/* ===== 修复电脑端导航排版 ===== */
-@media (min-width: 769px) {
-    /* 1. 强制顶部导航条始终是横向排布 */
-    .sidebar {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-    }
-    
-    /* 2. 强制左侧容器（Logo + 项目 + 关于）保持横排 */
-    .sidebar > div:nth-child(1) {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 0 !important; /* 去掉外层间距，让方块紧挨着 */
-        height: 100% !important;
-    }
-    
-    /* 3. 强制内部链接容器横排，并撑满高度 */
-    .top-nav-links {
-        display: flex !important;
-        flex-direction: row !important;
-        height: 100% !important;
-    }
-
-    /* 4. 按钮本身变成充满高度的方块 */
-    .sidebar .nav-link {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        height: 100% !important;
-        padding: 0 20px !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
-        border-bottom: none !important;
-        transition: background-color 0.2s ease;
-    }
-
-    /* 5. 悬浮和选中状态 */
-    .sidebar .nav-link:hover {
-        background-color: rgba(67, 150, 28, 0.15) !important; 
-        color: #327513 !important;
-    }
-    .sidebar .nav-link.active {
-        background-color: rgba(67, 150, 28, 0.2) !important; 
-        color: #327513 !important;
-    }
-}
-
-/* ===== 电脑端微调：Logo下移，按钮右移 ===== */
-@media (min-width: 769px) {
-    /* 1. Logo 往下移动 */
-    .brand-logo {
-        margin-top: 8px !important; /* 往下 8 像素，可自己改数值 */
-    }
-
-    /* 2. 项目/关于按钮往右移动（增加左侧内边距） */
-    .top-nav-links {
-        margin-left: 50px !important; /* 整体往右推 50 像素，可自己改数值 */
-    }
-
-    /* 3. 补偿按钮往右移后，色块高度的对齐问题 */
-    .sidebar .nav-link {
-        padding-top: 4px !important; /* 让文字在色块里微微靠下，和 Logo 保持视觉对齐 */
-    }
-}
-
-/* ===== 修复：Logo与按钮的间距对称 ===== */
-@media (min-width: 769px) {
-    /* 1. 让项目按钮与 Logo 的距离，对齐 Logo 距左侧边框的距离 (40px) */
-    .top-nav-links {
-        margin-left: 40px !important; 
-    }
-
-    /* 2. Logo 保持轻微下移，视觉更平衡 */
-    .brand-logo {
-        margin-top: 5px !important; 
-    }
-}
-
-/* ===== 电脑端：把 Logo 稍微往下压 ===== */
-@media (min-width: 769px) {
-    .brand-logo {
-        margin-top: 10px !important; /* 数值越大越靠下，你可以自己微调 */
-    }
-}
-
-/* ===== 电脑端微调：按钮向左移，并扩大触碰面积 ===== */
-@media (min-width: 769px) {
-    /* 1. 整体导航块向左移 */
-    .top-nav-links {
-        margin-left: 15px !important; /* 数值调小，就往左移 */
-    }
-
-    /* 2. 扩大每个按钮的触碰面积（左右内边距加大） */
-    .sidebar .nav-link {
-        padding-left: 30px !important;
-        padding-right: 30px !important;
-        /* 如果觉得上下触碰面积也不够，可以加 padding-top/bottom */
-    }
-}
-
-/* ===== 修复：将按钮高度严格限制在导航栏内 ===== */
-@media (min-width: 769px) {
-    /* 1. 让导航栏本身变成弹性盒子，方便子元素对齐 */
-    .sidebar {
-        display: flex !important;
-        align-items: center !important; /* 确保内部元素垂直居中 */
-        height: 70px !important;        /* 固定高度 */
-        overflow: hidden !important;    /* 超出部分直接切掉 */
-    }
-
-    /* 2. 左侧容器也保持完全居中 */
-    .sidebar > div:nth-child(1) {
-        display: flex !important;
-        align-items: center !important;
-        height: 100% !important;
-    }
-
-    /* 3. 按钮容器高度撑满 */
-    .top-nav-links {
-        display: flex !important;
-        height: 100% !important;
-    }
-
-    /* 4. 按钮本身高度限制在 100%，去掉多余的边距 */
-    .sidebar .nav-link {
-        display: flex !important;
-        align-items: center !important;
-        height: 100% !important; 
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-        margin: 0 !important;
-        box-sizing: border-box !important; /* 确保 padding 算在高度内 */
-    }
-}
-
-/* ===== 将顶部导航栏高度降低，让底部绿线上移 ===== */
-@media (min-width: 769px) {
-    .sidebar {
-        height: 60px !important; /* 原本是 70px，降到 60px，绿线就会往上收 */
-    }
-    
-    /* 顺便微调一下右侧按钮和地球的位置，让它们保持垂直居中，不乱跑 */
-    .content .auth-bar {
-        top: 14px !important;
-    }
-    .sidebar-lang-wrapper {
-        top: 12px !important;
-    }
-}
-
-/* ===== 适配新的导航栏高度，确保鼠标悬浮色块填满 ===== */
-@media (min-width: 769px) {
-    /* 让承载按钮的容器完全撑满侧边栏的高度 */
-    .top-nav-links {
-        height: 100% !important;
-        display: flex !important;
-    }
-
-    /* 让按钮自己撑满高度，不留下任何上下缝隙 */
-    .sidebar .nav-link {
-        display: flex !important;
-        align-items: center !important;
-        height: 100% !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-    }
-}
-
-/* ===== 下拉菜单核心样式 ===== */
-@media (min-width: 769px) {
-    .dropdown {
-        position: relative;
-        height: 100%;
-        display: flex;
-        align-items: center;
-    }
-
-    /* 隐藏下拉内容 */
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        top: 100%; /* 在按钮正下方弹出 */
-        left: 0;
-        background-color: #dcedc8; /* 保持你的绿底 */
-        min-width: 180px;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-        z-index: 1000;
-        border: 1px solid #aed581;
-        border-top: none;
-    }
-
-    /* 下拉菜单里的链接样式 */
-    .dropdown-content a {
-        color: #333;
-        padding: 12px 16px;
-        text-decoration: none;
-        display: block;
-        font-size: 1rem;
-        border-bottom: 1px solid rgba(67, 150, 28, 0.2);
-    }
-
-    /* 下拉菜单项悬浮时的效果 */
-    .dropdown-content a:hover {
-        background-color: #c5e1a5;
-        color: #43961c;
-    }
-
-    /* 鼠标移到 .dropdown 上时，显示下拉内容 */
-    .dropdown:hover .dropdown-content {
-        display: block;
-    }
-}
-
-/* ===== 电脑端专属：VideoLAN 风格的下拉菜单 ===== */
-@media (min-width: 769px) {
-    .dropdown {
-        position: relative;
-        height: 100%;
-        display: flex;
-        align-items: center;
-    }
-
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background-color: #dcedc8; 
-        min-width: 180px;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-        z-index: 1000;
-        border: 2px solid #43961c;
-        border-top: none;
-    }
-
-    .dropdown-content a {
-        color: #333;
-        padding: 12px 16px;
-        text-decoration: none;
-        display: block;
-        font-size: 1rem;
-        font-weight: 400;
-        border-bottom: 1px solid rgba(67, 150, 28, 0.2);
-        transition: background 0.2s;
-    }
-
-    .dropdown-content a:last-child {
-        border-bottom: none;
-    }
-
-    .dropdown-content a:hover {
-        background-color: #c5e1a5;
-        color: #43961c;
-    }
-
-    .dropdown:hover .dropdown-content {
-        display: block;
-    }
-}
-
-@media (min-width: 769px) {
-    .dropdown { position: relative; height: 100%; display: flex; align-items: center; }
-    .dropdown-content { display: none; position: absolute; top: 100%; left: 0; background-color: #dcedc8; min-width: 180px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 1000; border: 2px solid #43961c; border-top: none; }
-    .dropdown-content a { color: #333; padding: 12px 16px; text-decoration: none; display: block; border-bottom: 1px solid rgba(67,150,28,0.2); }
-    .dropdown-content a:hover { background-color: #c5e1a5; color: #43961c; }
-    .dropdown:hover .dropdown-content { display: block; }
-}
-
-/* ===== 终极下拉菜单修复 ===== */
-@media (min-width: 769px) {
-    /* 保证导航栏不切掉子元素 */
-    .sidebar { overflow: visible !important; }
-    .top-nav-links { overflow: visible !important; }
-    
-    /* 强制下拉菜单横向对齐 */
-    .dropdown { position: relative; height: 100%; display: flex; align-items: center; }
-    .dropdown-content {
-        display: none; position: absolute; top: 100%; left: 0;
-        background-color: #dcedc8; min-width: 180px;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 9999;
-        border: 2px solid #43961c; border-top: none;
-    }
-    .dropdown-content a { color: #333; padding: 12px 16px; text-decoration: none; display: block; border-bottom: 1px solid rgba(67,150,28,0.2); }
-    .dropdown-content a:hover { background-color: #c5e1a5; color: #43961c; }
-    .dropdown:hover .dropdown-content { display: block; }
-
-    /* 修复右上角登录注册位置 */
-    .sidebar > div:last-child { display: flex !important; align-items: center !important; gap: 20px !important; }
-    .auth-area button { padding: 6px 16px !important; background-color: #43961c !important; color: white !important; border-radius: 4px !important; border: none !important; font-weight: 400 !important; }
 }
