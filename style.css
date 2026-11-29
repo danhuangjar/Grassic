@@ -1,13 +1,13 @@
 @font-face {
     font-family: 'Inter';
     src: url('/Inter.woff2') format('woff2');
-    font-weight: 100 900; /* 支持可变字重，如果你下的是单字重，可以删掉这行 */
+    font-weight: 100 900; /* 支持可变字重*/
     font-display: swap;
 }
 
 body, html { 
     margin: 0; padding: 0; background-color: #dcedc8; color: #333; 
-    /* 👇 核心混排逻辑：优先用 Inter，中文用苹果/微软系统字体，实在不行用霞鹜兜底 */
+    /*  核心混排逻辑：优先用 Inter，中文用苹果/微软系统字体，实在不行用霞鹜兜底 */
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'LXGW Neo XiHei', sans-serif; 
     line-height: 1.8; font-weight: 300; /* 全局使用细体，解决太粗的问题 */
 }
