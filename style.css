@@ -149,3 +149,10 @@ p { margin-bottom: 24px; font-size: 1.05rem; color: #222; }
         margin-bottom: 10px !important;
     }
 }
+
+/* 手机端顶部导航栏变矮，横线上移 */
+@media (max-width: 768px) {
+    .mobile-header {
+        height: 55px !important; /* 原来是 60px，改小 5px */
+    }
+}
