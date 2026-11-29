@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grassic | 独立个人工作室</title>
-    <meta name="description" content="Grassic - 由 Grassic 完全从零构建的独立裸机操作系统。">
-    <meta property="og:title" content="Grassic | 独立个人工作室">
+    <title>Grassic | Independent personal studio</title>
+    <meta name="description" content="Grassic - An independent, bare-metal operating system built from scratch.">
+    <meta property="og:title" content="Grassic | Independent personal studio">
     <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <!-- 手机端顶部导航 -->
     <div class="mobile-header">
         <a href="/en/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
         <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
@@ -26,19 +25,17 @@
         </div>
     </div>
 
-    <!-- 手机端下拉菜单 -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="/en/">Project</a>
+        <a href="/en/">Project <span style="font-size:0.8em;">▾</span></a>
         <a href="/en/about.html">About</a>
         <div class="auth-area" style="margin-top: 15px;">
-            <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">register/login</button></div>
+            <div id="mobile-auth-buttons"><button onclick="window.location.href='/en/auth.html'">register/login</button></div>
             <div id="mobile-user-info" style="display: none;">
                 <span>Hello, <strong id="mobile-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Log Out</button>
             </div>
         </div>
     </div>
 
-    <!-- 电脑端顶部导航 -->
     <div class="sidebar">
         <div>
             <a href="/en/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
@@ -47,7 +44,6 @@
                 <a href="/en/about.html" class="nav-link">About</a>
             </div>
         </div>
-        
         <div class="sidebar-lang-wrapper">
             <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
             <div class="lang-dropdown">
@@ -57,11 +53,10 @@
         </div>
     </div>
 
-    <!-- 电脑端正文区 -->
     <div class="content">
         <div class="auth-bar">
             <div class="auth-area">
-                <div id="pc-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">register/login</button></div>
+                <div id="pc-auth-buttons"><button onclick="window.location.href='/en/auth.html'">register/login</button></div>
                 <div id="pc-user-info" style="display: none;">
                     <span>Hello, <strong id="pc-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Log Out</button>
                 </div>
@@ -94,7 +89,6 @@
             </div>
         </div>
     </div>
-
     <script type="module">
         import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
         const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
