@@ -143,3 +143,53 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         border-bottom: none !important; /* 去掉之前的边框 */
     }
 }
+
+/* ===== 修复电脑端导航排版 ===== */
+@media (min-width: 769px) {
+    /* 1. 强制顶部导航条始终是横向排布 */
+    .sidebar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    
+    /* 2. 强制左侧容器（Logo + 项目 + 关于）保持横排 */
+    .sidebar > div:nth-child(1) {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0 !important; /* 去掉外层间距，让方块紧挨着 */
+        height: 100% !important;
+    }
+    
+    /* 3. 强制内部链接容器横排，并撑满高度 */
+    .top-nav-links {
+        display: flex !important;
+        flex-direction: row !important;
+        height: 100% !important;
+    }
+
+    /* 4. 按钮本身变成充满高度的方块 */
+    .sidebar .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 100% !important;
+        padding: 0 20px !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        border-bottom: none !important;
+        transition: background-color 0.2s ease;
+    }
+
+    /* 5. 悬浮和选中状态 */
+    .sidebar .nav-link:hover {
+        background-color: rgba(67, 150, 28, 0.15) !important; 
+        color: #327513 !important;
+    }
+    .sidebar .nav-link.active {
+        background-color: rgba(67, 150, 28, 0.2) !important; 
+        color: #327513 !important;
+    }
+}
