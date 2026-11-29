@@ -115,3 +115,31 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         height: 58px !important; /* 原本是 60px，只缩 2px */
     }
 }
+
+/* 电脑端：鼠标移上去整个方块变深 */
+@media (min-width: 769px) {
+    /* 1. 给导航链接设置撑满高度，去掉多余的圆角和下划线 */
+    .sidebar .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important;
+        padding: 0 20px !important; /* 左右留出内边距，让色块看起来像个方块 */
+        border-radius: 0 !important; /* 去掉圆角，变成直角方块 */
+        border-bottom: none !important; /* 去掉原来的绿色下划线 */
+        transition: background-color 0.2s ease; /* 平滑过渡 */
+        text-decoration: none;
+    }
+
+    /* 2. 鼠标悬浮时背景变深（用你主题色的深色版） */
+    .sidebar .nav-link:hover {
+        background-color: rgba(67, 150, 28, 0.15) !important; /* 浅绿色半透明，填满整个方块 */
+        color: #327513 !important; /* 字体也变深一点 */
+    }
+
+    /* 3. 针对当前选中的（active）状态 */
+    .sidebar .nav-link.active {
+        background-color: rgba(67, 150, 28, 0.2) !important; /* 当前页面背景更深一点 */
+        color: #327513 !important;
+        border-bottom: none !important; /* 去掉之前的边框 */
+    }
+}
