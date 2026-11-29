@@ -416,3 +416,26 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
     .dropdown-content a:hover { background-color: #c5e1a5; color: #43961c; }
     .dropdown:hover .dropdown-content { display: block; }
 }
+
+/* ===== 终极下拉菜单修复 ===== */
+@media (min-width: 769px) {
+    /* 保证导航栏不切掉子元素 */
+    .sidebar { overflow: visible !important; }
+    .top-nav-links { overflow: visible !important; }
+    
+    /* 强制下拉菜单横向对齐 */
+    .dropdown { position: relative; height: 100%; display: flex; align-items: center; }
+    .dropdown-content {
+        display: none; position: absolute; top: 100%; left: 0;
+        background-color: #dcedc8; min-width: 180px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 9999;
+        border: 2px solid #43961c; border-top: none;
+    }
+    .dropdown-content a { color: #333; padding: 12px 16px; text-decoration: none; display: block; border-bottom: 1px solid rgba(67,150,28,0.2); }
+    .dropdown-content a:hover { background-color: #c5e1a5; color: #43961c; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* 修复右上角登录注册位置 */
+    .sidebar > div:last-child { display: flex !important; align-items: center !important; gap: 20px !important; }
+    .auth-area button { padding: 6px 16px !important; background-color: #43961c !important; color: white !important; border-radius: 4px !important; border: none !important; font-weight: 400 !important; }
+}
