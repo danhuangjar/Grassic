@@ -281,3 +281,38 @@ p { margin-bottom: 24px; font-size: 1.1rem; color: #222; line-height: 2; font-we
         box-sizing: border-box !important; /* 确保 padding 算在高度内 */
     }
 }
+
+/* ===== 将顶部导航栏高度降低，让底部绿线上移 ===== */
+@media (min-width: 769px) {
+    .sidebar {
+        height: 60px !important; /* 原本是 70px，降到 60px，绿线就会往上收 */
+    }
+    
+    /* 顺便微调一下右侧按钮和地球的位置，让它们保持垂直居中，不乱跑 */
+    .content .auth-bar {
+        top: 14px !important;
+    }
+    .sidebar-lang-wrapper {
+        top: 12px !important;
+    }
+}
+
+/* ===== 适配新的导航栏高度，确保鼠标悬浮色块填满 ===== */
+@media (min-width: 769px) {
+    /* 让承载按钮的容器完全撑满侧边栏的高度 */
+    .top-nav-links {
+        height: 100% !important;
+        display: flex !important;
+    }
+
+    /* 让按钮自己撑满高度，不留下任何上下缝隙 */
+    .sidebar .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
