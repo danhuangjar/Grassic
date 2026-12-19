@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grassic личная студия</title>
-    <meta name="description" content="Grassic - Независимая операционная система, созданная с нуля.">
-    <meta property="og:title" content="Grassic личная студия">
+    <title>Grassic студия</title>
+    <meta name="description" content="Grassic — студия, основанная danhuangjar. Мы ищем единомышленников.">
+    <meta property="og:title" content="Grassic студия">
     <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
+    <style>
+        .about-section { margin-bottom: 35px; }
+        .about-section h2 { color: #43961c; font-size: 1.3rem; margin-bottom: 15px; border-bottom: 1px dashed #aed581; padding-bottom: 5px; display: inline-block; }
+        .terminal-quote { border-left: 3px solid #43961c; padding-left: 15px; color: #555; font-style: italic; margin: 15px 0; }
+        .contact-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+        .contact-item span { color: #43961c; font-weight: bold; width: 60px; }
+    </style>
 </head>
 <body>
-    <!-- 手机端顶部导航 -->
     <div class="mobile-header">
         <a href="/ru/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
         <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
@@ -26,16 +33,14 @@
         </div>
     </div>
 
-    <!-- 手机端下拉菜单 -->
     <div class="mobile-menu" id="mobileMenu">
         <div class="menu-group">
             <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Проект <span class="caret">▾</span></button>
             <div class="menu-sublist" id="mobileProjects">
-                <a href="/ru/">Grassic OS</a>
+                <a href="/ru/grassicos.html">Grassic OS</a>
                 <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
             </div>
         </div>
-        <a href="/ru/about.html">О нас</a>
         <div class="auth-area" style="margin-top: 15px;">
             <div id="mobile-auth-buttons"><button onclick="window.location.href='/ru/auth.html'">Войти / Регистрация</button></div>
             <div id="mobile-user-info" style="display: none;">
@@ -44,12 +49,16 @@
         </div>
     </div>
 
-    <!-- 电脑端顶部导航 -->
     <div class="sidebar">
         <div class="nav-left">
             <a href="/ru/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="dropdown"><a href="javascript:void(0);" class="nav-link active">Проект <span style="font-size:0.8em;">▾</span></a><div class="dropdown-content"><a href="/ru/">Grassic OS</a><a href="/ru/grassickeyboard.html">Grassic Keyboard</a></div></div>
-            <a href="/ru/about.html" class="nav-link">О нас</a>
+            <div class="dropdown">
+                <a href="javascript:void(0);" class="nav-link">Проект <span style="font-size:0.8em;">▾</span></a>
+                <div class="dropdown-content">
+                    <a href="/ru/grassicos.html">Grassic OS</a>
+                    <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
+                </div>
+            </div>
         </div>
         <div class="nav-right">
             <div class="auth-area">
@@ -68,19 +77,31 @@
         </div>
     </div>
 
-    <!-- 电脑端正文区 -->
     <div class="content">
         <div class="hero-section">
-            <h1 class="title-large">Grassic OS</h1>
+            <h1 class="title-large">Grassic студия</h1>
         </div>
         
         <div class="text-section">
-            <p><strong>Независимая разработка</strong><br>Спроектировано и написано danhuangjar, создано с нуля</p>
-            <p><strong>Бесплатно и с открытым исходным кодом</strong><br>Ядро полностью открыто, будем рады вкладу сообщества</p>
-            <p style="margin-top: 30px;">&rarr; <a href="https://github.com/danhuangjar/Grassic-OS" class="main-link" target="_blank">Исходный код на GitHub</a></p>
+            <div class="about-section" style="margin-top: 0;">
+                <h2>Кто мы</h2>
+                <p style="color:#444;">Grassic — это студия, основанная danhuangjar. Мы ищем единомышленников.</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>Связаться</h2>
+                <p style="color:#444;">Если вы хотите официально присоединиться к нашей команде разработки, пишите в любое время.</p>
+                <div class="contact-list">
+                    <div class="contact-item"><span>Email:</span><a href="mailto:grassicstudio@qq.com">grassicstudio@qq.com</a></div>
+                    <div class="contact-item"><span>GitHub:</span><a href="https://github.com/danhuangjar" target="_blank">@danhuangjar</a></div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. Все права защищены.</div>
+        <div class="footer" style="margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; text-align: center;">
+            <div class="footer-bottom">&copy; 2026 Grassic. Все права защищены.</div>
+        </div>
     </div>
 
     <script>
@@ -113,7 +134,7 @@
     </script>
     <script type="module">
         import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
+        const supabase = createClient('https://eilhhwsbawpvjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
         window.signOut = async () => { await supabase.auth.signOut(); checkUser(); }
         async function checkUser() {
             const { data: { session } } = await supabase.auth.getSession()

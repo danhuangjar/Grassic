@@ -3,21 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Grassic</title>
-    <meta name="description" content="About Grassic — a personal studio founded by danhuangjar, looking for like-minded geek partners.">
-    <meta property="og:title" content="About Grassic">
+    <title>Grassic OS</title>
+    <meta name="description" content="Grassic - An independent, bare-metal operating system built from scratch.">
+    <meta property="og:title" content="Grassic OS">
     <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
-    <style>
-        .about-section { margin-bottom: 35px; }
-        .about-section h2 { color: #43961c; font-size: 1.3rem; margin-bottom: 15px; border-bottom: 1px dashed #aed581; padding-bottom: 5px; display: inline-block; }
-        .terminal-quote { border-left: 3px solid #43961c; padding-left: 15px; color: #555; font-style: italic; margin: 15px 0; }
-        .contact-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
-        .contact-item span { color: #43961c; font-weight: bold; width: 60px; }
-        .back-home-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #43961c; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; border-bottom: none; }
-    </style>
 </head>
 <body>
     <div class="mobile-header">
@@ -26,8 +17,8 @@
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/zh/about.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
-                    <a href="/ru/about.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/grassicos.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/ru/grassicos.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -38,11 +29,10 @@
         <div class="menu-group">
             <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Project <span class="caret">▾</span></button>
             <div class="menu-sublist" id="mobileProjects">
-                <a href="/en/">Grassic OS</a>
+                <a href="/en/grassicos.html">Grassic OS</a>
                 <a href="/en/grassickeyboard.html">Grassic Keyboard</a>
             </div>
         </div>
-        <a href="/en/about.html">About</a>
         <div class="auth-area" style="margin-top: 15px;">
             <div id="mobile-auth-buttons"><button onclick="window.location.href='/en/auth.html'">register/login</button></div>
             <div id="mobile-user-info" style="display: none;">
@@ -54,14 +44,7 @@
     <div class="sidebar">
         <div class="nav-left">
             <a href="/en/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="dropdown">
-                <a href="javascript:void(0);" class="nav-link">Project <span style="font-size:0.8em;">▾</span></a>
-                <div class="dropdown-content">
-                    <a href="/en/">Grassic OS</a>
-                    <a href="/en/grassickeyboard.html">Grassic Keyboard</a>
-                </div>
-            </div>
-            <a href="/en/about.html" class="nav-link active">About</a>
+            <div class="dropdown"><a href="javascript:void(0);" class="nav-link active">Project <span style="font-size:0.8em;">▾</span></a><div class="dropdown-content"><a href="/en/grassicos.html">Grassic OS</a><a href="/en/grassickeyboard.html">Grassic Keyboard</a></div></div>
         </div>
         <div class="nav-right">
             <div class="auth-area">
@@ -73,8 +56,8 @@
             <div class="sidebar-lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/zh/about.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
-                    <a href="/ru/about.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/grassicos.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/ru/grassicos.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
         </div>
@@ -82,32 +65,17 @@
 
     <div class="content">
         <div class="hero-section">
-            <h1 class="title-large">About Grassic</h1>
+            <h1 class="title-large">Grassic OS</h1>
         </div>
         
         <div class="text-section">
-            <div class="about-section" style="margin-top: 0;">
-                <h2>Who we are</h2>
-                <p style="color:#444;">Grassic is a personal studio, founded by danhuangjar. We are looking for like-minded geek partners.</p>
-            </div>
-            
-            <div class="about-section">
-                <h2>Get in touch</h2>
-                <p style="color:#444;">If you'd like to officially join our development team, feel free to reach out anytime.</p>
-                <div class="contact-list">
-                    <div class="contact-item"><span>Email:</span><a href="mailto:grassicstudio@qq.com">grassicstudio@qq.com</a></div>
-                    <div class="contact-item"><span>GitHub:</span><a href="https://github.com/danhuangjar" target="_blank">@danhuangjar</a></div>
-                </div>
-            </div>
-
-            <a href="/en/" class="back-home-btn">&larr; Back to Home</a>
+            <p><strong>Independent development</strong><br>Designed and coded by danhuangjar, built from the ground up</p>
+            <p><strong>Free & Open Source</strong><br>The kernel is fully open source, contributions welcome</p>
+            <p style="margin-top: 30px;">&rarr; <a href="https://github.com/danhuangjar/Grassic-OS" class="main-link" target="_blank">View Source Code on GitHub</a></p>
         </div>
 
-        <div class="footer" style="margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; text-align: center;">
-            <div class="footer-bottom">&copy; 2026 Grassic. All rights reserved.</div>
-        </div>
+        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. All rights reserved.</div>
     </div>
-
     <script>
         const collapseGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
             g.classList.remove('open');
