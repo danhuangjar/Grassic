@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grassic Keyboard | 轻盈、极速的开源输入法</title>
+    <title>Grassic Keyboard open-source input method</title>
+    <meta name="description" content="Grassic Keyboard — a lightweight, open-source input method built from scratch by danhuangjar.">
+    <meta property="og:title" content="Grassic Keyboard open-source input method">
+    <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
     <style>
@@ -11,11 +14,6 @@
         .feature-list li { margin-bottom: 15px; font-size: 1.1rem; color: #333; display: flex; align-items: center; }
         .feature-list li::before { content: "✓"; color: #43961c; font-weight: bold; margin-right: 10px; font-size: 1.2rem; }
     </style>
-<meta name="description" content="Grassic Keyboard, independently built keyboard project, open source input solution.">
-<link rel="alternate" hreflang="zh" href="https://grassic.pages.dev/zh/grassickeyboard.html">
-<link rel="alternate" hreflang="en" href="https://grassic.pages.dev/en/grassickeyboard.html">
-<link rel="alternate" hreflang="ru" href="https://grassic.pages.dev/ru/grassickeyboard.html">
-<link rel="alternate" hreflang="x-default" href="https://grassic.pages.dev/en/grassickeyboard.html">
 </head>
 <body>
     <!-- 手机端导航 -->
@@ -25,8 +23,8 @@
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -34,10 +32,19 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="javascript:void(0);">项目 <span style="font-size:0.8em;">▾</span></a>
+        <div class="menu-group">
+            <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Project <span class="caret">▾</span></button>
+            <div class="menu-sublist" id="mobileProjects">
+                <a href="/en/">Grassic OS</a>
+                <a href="/en/grassickeyboard.html">Grassic Keyboard</a>
+            </div>
+        </div>
         <a href="/en/about.html">About</a>
         <div class="auth-area" style="margin-top: 15px;">
-            <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">register/login</button></div>
+            <div id="mobile-auth-buttons"><button onclick="window.location.href='/en/auth.html'">register/login</button></div>
+            <div id="mobile-user-info" style="display: none;">
+                <span>Hello, <strong id="mobile-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Log Out</button>
+            </div>
         </div>
     </div>
 
@@ -47,7 +54,7 @@
         <div class="nav-left">
             <a href="/en/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
             <div class="dropdown">
-                <a href="/en/" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
+                <a href="javascript:void(0);" class="nav-link">Project <span style="font-size:0.8em;">▾</span></a>
                 <div class="dropdown-content">
                     <a href="/en/">Grassic OS</a>
                     <a href="/en/grassickeyboard.html">Grassic Keyboard</a>
@@ -59,13 +66,16 @@
         <!-- 右侧：注册 + 语言 -->
         <div class="nav-right">
             <div class="auth-area">
-                <button onclick="window.location.href='/zh/auth.html'">register/login</button>
+                <div id="pc-auth-buttons"><button onclick="window.location.href='/en/auth.html'">register/login</button></div>
+                <div id="pc-user-info" style="display: none;">
+                    <span>Hello, <strong id="pc-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Log Out</button>
+                </div>
             </div>
             <div class="sidebar-lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
         </div>
@@ -75,21 +85,20 @@
     <div class="content">
         <div class="hero-section">
             <h1 class="title-large">Grassic Keyboard</h1>
-            <div class="title-small">A lightweight, blazing-fast open-source input method.</div>
         </div>
         
         <div class="text-section">
-            <p>Built from scratch, Grassic Keyboard abandons bloated cloud predictions. It focuses purely on typing experience and incredibly low resource usage.</p>
+            <p>Grassic Keyboard is an input method built from scratch by danhuangjar, focused on a pure typing experience and low resource usage.</p>
             
             <ul class="feature-list">
-                <li>Extremely lightweight with minimal memory footprint</li>
-                <li>Blazing fast response with zero lag</li>
-                <li>Privacy-first: 100% local, no internet required</li>
-                <li>Free 开源免费：代码完全公开，欢迎社区共建 Open Source forever</li>
+                <li>Lightweight: low storage footprint and a small installer</li>
+                <li>Fast response: smooth typing with no lag</li>
+                <li>Privacy: we do not collect your personal information</li>
+                <li>Free and open source: the code is fully public, community contributions welcome</li>
             </ul>
 
-            <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank">
-                <img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
+            <a href="https://github.com/danhuangjar/GrassicKeyboard" target="_blank">
+                <img src="/get-it-on-github.png" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
             </a>
         </div>
 
@@ -99,9 +108,44 @@
     </div>
 
     <script>
-        window.toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('active');
+        const collapseGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
+            g.classList.remove('open');
+            const btn = g.querySelector('.menu-group-toggle');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+        window.toggleMenu = () => {
+            const open = document.getElementById('mobileMenu').classList.toggle('active');
+            if (!open) collapseGroups();
+        };
+        window.toggleGroup = (btn) => {
+            const open = btn.parentElement.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
         window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };
-        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active'); } });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active');
+                collapseGroups(); } });
     </script>
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
+        window.signOut = async () => { await supabase.auth.signOut(); checkUser(); }
+        async function checkUser() {
+            const { data: { session } } = await supabase.auth.getSession()
+            const isLogged = !!session
+            document.getElementById('pc-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            document.getElementById('mobile-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            if (isLogged) {
+                document.getElementById('pc-user-info').style.display = 'flex'
+                document.getElementById('mobile-user-info').style.display = 'flex'
+                document.getElementById('pc-user-email').textContent = session.user.email
+                document.getElementById('mobile-user-email').textContent = session.user.email
+            } else {
+                document.getElementById('pc-user-info').style.display = 'none'
+                document.getElementById('mobile-user-info').style.display = 'none'
+            }
+        }
+        checkUser()
+    </script>
+
 </body>
 </html>

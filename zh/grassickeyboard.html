@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grassic Keyboard | 轻盈、极速的开源输入法</title>
+    <title>Grassic Keyboard 开源输入法</title>
+    <meta name="description" content="Grassic Keyboard —— 由 danhuangjar 从零构建的轻量开源输入法。">
+    <meta property="og:title" content="Grassic Keyboard 开源输入法">
+    <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
     <style>
@@ -11,11 +14,6 @@
         .feature-list li { margin-bottom: 15px; font-size: 1.1rem; color: #333; display: flex; align-items: center; }
         .feature-list li::before { content: "✓"; color: #43961c; font-weight: bold; margin-right: 10px; font-size: 1.2rem; }
     </style>
-<meta name="description" content="Grassic Keyboard，独立开发键盘项目，开源输入方案。">
-<link rel="alternate" hreflang="zh" href="https://grassic.pages.dev/zh/grassickeyboard.html">
-<link rel="alternate" hreflang="en" href="https://grassic.pages.dev/en/grassickeyboard.html">
-<link rel="alternate" hreflang="ru" href="https://grassic.pages.dev/ru/grassickeyboard.html">
-<link rel="alternate" hreflang="x-default" href="https://grassic.pages.dev/en/grassickeyboard.html">
 </head>
 <body>
     <!-- 手机端导航 -->
@@ -25,8 +23,8 @@
             <div class="lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -34,10 +32,19 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="javascript:void(0);">项目 <span style="font-size:0.8em;">▾</span></a>
+        <div class="menu-group">
+            <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">项目 <span class="caret">▾</span></button>
+            <div class="menu-sublist" id="mobileProjects">
+                <a href="/zh/">Grassic OS</a>
+                <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
+            </div>
+        </div>
         <a href="/zh/about.html">关于</a>
         <div class="auth-area" style="margin-top: 15px;">
             <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button></div>
+            <div id="mobile-user-info" style="display: none;">
+                <span>你好，<strong id="mobile-user-email"></strong></span><button class="logout-btn" onclick="signOut()">退出登录</button>
+            </div>
         </div>
     </div>
 
@@ -47,7 +54,7 @@
         <div class="nav-left">
             <a href="/zh/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
             <div class="dropdown">
-                <a href="/zh/" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
+                <a href="javascript:void(0);" class="nav-link">项目 <span style="font-size:0.8em;">▾</span></a>
                 <div class="dropdown-content">
                     <a href="/zh/">Grassic OS</a>
                     <a href="/zh/grassickeyboard.html">Grassic Keyboard</a>
@@ -59,13 +66,16 @@
         <!-- 右侧：注册 + 语言 -->
         <div class="nav-right">
             <div class="auth-area">
-                <button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button>
+                <div id="pc-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">注册 / 登录</button></div>
+                <div id="pc-user-info" style="display: none;">
+                    <span>你好，<strong id="pc-user-email"></strong></span><button class="logout-btn" onclick="signOut()">退出登录</button>
+                </div>
             </div>
             <div class="sidebar-lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/en/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
+                    <a href="/ru/grassickeyboard.html" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
                 </div>
             </div>
         </div>
@@ -75,21 +85,20 @@
     <div class="content">
         <div class="hero-section">
             <h1 class="title-large">Grassic Keyboard</h1>
-            <div class="title-small">轻盈、极速的独立开源输入法</div>
         </div>
         
         <div class="text-section">
-            <p>Grassic Keyboard 是由 Grassic 完全从零开始构建的输入法。我们抛弃了臃肿的云端联想和历史包袱，专注于纯粹的打字体验与极低的资源占用。</p>
+            <p>Grassic Keyboard 是由 danhuangjar 从零开始构建的输入法,专注于纯粹的打字体验与较低的资源占用</p>
             
             <ul class="feature-list">
-                <li>极致轻量：极低的内存占用与安装包体积</li>
-                <li>极速响应：告别卡顿，每一次击键都如丝般顺滑</li>
-                <li>隐私安全：无需联网，词库完全保存在本地</li>
+                <li>轻量化：较低的存储占用与安装包体积</li>
+                <li>快速响应：做到打字不卡顿</li>
+                <li>隐私安全：我们不收集您的个人信息</li>
                 <li>开源免费：代码完全公开，欢迎社区共建</li>
             </ul>
 
-            <a href="https://github.com/danhuangjar/Grassic-Keyboard" target="_blank">
-                <img src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
+            <a href="https://github.com/danhuangjar/GrassicKeyboard" target="_blank">
+                <img src="/get-it-on-github.png" alt="Get it on GitHub" style="height: 40px; border-radius: 4px; margin-top: 20px; border-bottom: none;">
             </a>
         </div>
 
@@ -99,9 +108,44 @@
     </div>
 
     <script>
-        window.toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('active');
+        const collapseGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
+            g.classList.remove('open');
+            const btn = g.querySelector('.menu-group-toggle');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+        window.toggleMenu = () => {
+            const open = document.getElementById('mobileMenu').classList.toggle('active');
+            if (!open) collapseGroups();
+        };
+        window.toggleGroup = (btn) => {
+            const open = btn.parentElement.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
         window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };
-        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active'); } });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active');
+                collapseGroups(); } });
     </script>
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
+        window.signOut = async () => { await supabase.auth.signOut(); checkUser(); }
+        async function checkUser() {
+            const { data: { session } } = await supabase.auth.getSession()
+            const isLogged = !!session
+            document.getElementById('pc-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            document.getElementById('mobile-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            if (isLogged) {
+                document.getElementById('pc-user-info').style.display = 'flex'
+                document.getElementById('mobile-user-info').style.display = 'flex'
+                document.getElementById('pc-user-email').textContent = session.user.email
+                document.getElementById('mobile-user-email').textContent = session.user.email
+            } else {
+                document.getElementById('pc-user-info').style.display = 'none'
+                document.getElementById('mobile-user-info').style.display = 'none'
+            }
+        }
+        checkUser()
+    </script>
+
 </body>
 </html>

@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grassic | 独立个人工作室</title>
+    <title>Grassic личная студия</title>
+    <meta name="description" content="Grassic - Независимая операционная система, созданная с нуля.">
+    <meta property="og:title" content="Grassic личная студия">
+    <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
-<meta name="description" content="Grassic Studio — независимая студия, разрабатывающая Grassic OS с нуля, проект с открытым исходным кодом.">
-<link rel="alternate" hreflang="zh" href="https://grassic.pages.dev/zh/">
-<link rel="alternate" hreflang="en" href="https://grassic.pages.dev/en/">
-<link rel="alternate" hreflang="ru" href="https://grassic.pages.dev/ru/">
-<link rel="alternate" hreflang="x-default" href="https://grassic.pages.dev/en/">
 </head>
 <body>
-    <!-- 手机端导航 -->
+    <!-- 手机端顶部导航 -->
     <div class="mobile-header">
         <a href="/ru/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
         <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
@@ -21,69 +19,118 @@
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
                     <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
                 </div>
             </div>
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
         </div>
     </div>
 
+    <!-- 手机端下拉菜单 -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="javascript:void(0);">Проект <span style="font-size:0.8em;">▾</span></a>
+        <div class="menu-group">
+            <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Проект <span class="caret">▾</span></button>
+            <div class="menu-sublist" id="mobileProjects">
+                <a href="/ru/">Grassic OS</a>
+                <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
+            </div>
+        </div>
         <a href="/ru/about.html">О нас</a>
         <div class="auth-area" style="margin-top: 15px;">
-            <div id="mobile-auth-buttons"><button onclick="window.location.href='/zh/auth.html'">Войти / Регистрация</button></div>
+            <div id="mobile-auth-buttons"><button onclick="window.location.href='/ru/auth.html'">Войти / Регистрация</button></div>
+            <div id="mobile-user-info" style="display: none;">
+                <span>Привет, <strong id="mobile-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Выйти</button>
+            </div>
         </div>
     </div>
 
-    <!-- 电脑端顶部导航（全横排） -->
+    <!-- 电脑端顶部导航 -->
     <div class="sidebar">
-        <!-- 左侧：Logo + 项目 + 关于 -->
         <div class="nav-left">
             <a href="/ru/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="dropdown">
-                <a href="javascript:void(0);" class="nav-link active">Проект <span style="font-size:0.8em;">▾</span></a>
-                <div class="dropdown-content">
-                    <a href="/ru/">Grassic OS</a>
-                    <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
-                </div>
-            </div>
+            <div class="dropdown"><a href="javascript:void(0);" class="nav-link active">Проект <span style="font-size:0.8em;">▾</span></a><div class="dropdown-content"><a href="/ru/">Grassic OS</a><a href="/ru/grassickeyboard.html">Grassic Keyboard</a></div></div>
             <a href="/ru/about.html" class="nav-link">О нас</a>
         </div>
-
-        <!-- 右侧：注册 + 语言 -->
         <div class="nav-right">
             <div class="auth-area">
-                <button onclick="window.location.href='/zh/auth.html'">Войти / Регистрация</button>
+                <div id="pc-auth-buttons"><button onclick="window.location.href='/ru/auth.html'">Войти / Регистрация</button></div>
+                <div id="pc-user-info" style="display: none;">
+                    <span>Привет, <strong id="pc-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Выйти</button>
+                </div>
             </div>
             <div class="sidebar-lang-wrapper">
                 <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
                     <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/ru/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">Русский</a>
+                    <a href="/zh/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 主内容区 -->
+    <!-- 电脑端正文区 -->
     <div class="content">
         <div class="hero-section">
             <h1 class="title-large">Grassic OS</h1>
-            <div class="title-small">Операционная система, созданная с нуля.</div>
         </div>
+        
         <div class="text-section">
-            <p><strong>1. Создано независимым разработчиком.</strong><br>Полностью спроектировано и написано danhuangjar с нуля.</p>
-            <p><strong>2. Бесплатно и с открытым исходным кодом.</strong><br>Ядро полностью открыто, мы приветствуем вклад.</p>
+            <p><strong>Независимая разработка</strong><br>Спроектировано и написано danhuangjar, создано с нуля</p>
+            <p><strong>Бесплатно и с открытым исходным кодом</strong><br>Ядро полностью открыто, будем рады вкладу сообщества</p>
             <p style="margin-top: 30px;">&rarr; <a href="https://github.com/danhuangjar/Grassic-OS" class="main-link" target="_blank">Исходный код на GitHub</a></p>
         </div>
-        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. All rights reserved.</div>
+
+        <div class="footer" style="margin-top:60px;text-align:center;">&copy; 2026 Grassic. Все права защищены.</div>
     </div>
 
     <script>
-        window.toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('active');
-        window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };
-        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active'); } });
+        const collapseGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
+            g.classList.remove('open');
+            const btn = g.querySelector('.menu-group-toggle');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+        window.toggleMenu = () => {
+            const open = document.getElementById('mobileMenu').classList.toggle('active');
+            if (!open) collapseGroups();
+        };
+        window.toggleGroup = (btn) => {
+            const open = btn.parentElement.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        window.toggleLang = (e) => {
+            e.preventDefault(); e.stopPropagation();
+            const dropdown = e.currentTarget.nextElementSibling;
+            document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); });
+            if (dropdown) dropdown.classList.toggle('show');
+        };
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle')) {
+                document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show'));
+                document.getElementById('mobileMenu').classList.remove('active');
+                collapseGroups();
+            }
+        });
+    </script>
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
+        window.signOut = async () => { await supabase.auth.signOut(); checkUser(); }
+        async function checkUser() {
+            const { data: { session } } = await supabase.auth.getSession()
+            const isLogged = !!session
+            document.getElementById('pc-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            document.getElementById('mobile-auth-buttons').style.display = isLogged ? 'none' : 'block'
+            if (isLogged) {
+                document.getElementById('pc-user-info').style.display = 'flex'
+                document.getElementById('mobile-user-info').style.display = 'flex'
+                document.getElementById('pc-user-email').textContent = session.user.email
+                document.getElementById('mobile-user-email').textContent = session.user.email
+            } else {
+                document.getElementById('pc-user-info').style.display = 'none'
+                document.getElementById('mobile-user-info').style.display = 'none'
+            }
+        }
+        checkUser()
     </script>
 </body>
 </html>

@@ -4,13 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grassic ID</title>
-    <link rel="icon" type="image/svg+xml" href="/G.svg">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/auth.css">
-<meta name="description" content="Grassic account sign up and sign in page.">
-<link rel="alternate" hreflang="zh" href="https://grassic.pages.dev/zh/auth.html">
-<link rel="alternate" hreflang="en" href="https://grassic.pages.dev/en/auth.html">
-<link rel="alternate" hreflang="ru" href="https://grassic.pages.dev/ru/auth.html">
-<link rel="alternate" hreflang="x-default" href="https://grassic.pages.dev/en/auth.html">
 </head>
 <body>
     <div class="auth-box">
@@ -24,7 +19,7 @@
         </div>
 
          <div id="email-msg" style="display:none; text-align:center; color:#43961c; margin-bottom:15px; font-weight:bold;"></div>
-        <a href="/en/" class="back-link">&larr; Back to Homelarr; Home</a>
+        <a href="/en/" class="back-link">&larr; Back to Home</a>
     </div>
 
     <script type="module">
@@ -48,8 +43,14 @@
             if (password.length < 6) return alert("Password must be at least 6 characters.")
 
             const { data, error } = await supabase.auth.signUp({ email, password })
-            if (error) alert('Registration Failed: ' + error.message)
-            else document.getElementById('email-msg').style.display = 'block'; document.getElementById('email-msg').innerText = 'Verification email sent. Please check your inbox.';
+            const msg = document.getElementById('email-msg')
+            if (error) {
+                msg.style.display = 'none'
+                msg.innerText = ''
+                return alert('Registration Failed: ' + error.message)
+            }
+            msg.innerText = 'Verification email sent. Please check your inbox.'
+            msg.style.display = 'block'
         }
     </script>
 </body>
