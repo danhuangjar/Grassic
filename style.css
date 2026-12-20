@@ -10,7 +10,8 @@ a:hover { opacity: 0.8; }
 
 /* ======= 手机端 ======= */
 .mobile-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; height: 60px; position: sticky; top: 0; z-index: 1000; background-color: #dcedc8; border-bottom: 2px solid #43961c; }
-.mobile-logo { height: 40px; margin-top: 4px; }
+.logo-container { display: flex; align-items: center; }
+.mobile-logo { height: 40px; display: block; }
 .menu-btn { background: none; border: none; font-size: 2rem; color: #43961c; padding: 0; cursor: pointer; }
 .mobile-menu { display: none; flex-direction: column; background-color: #dcedc8; padding: 10px 20px; border-bottom: 2px solid #43961c; position: absolute; top: 60px; left: 0; width: 100%; box-sizing: border-box; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 .mobile-menu.active { display: flex; }
@@ -56,7 +57,8 @@ p { margin-bottom: 24px; font-size: 1.05rem; color: #222; }
     .sidebar-lang-wrapper, .auth-area { display: flex; align-items: center; height: 100%; }
 
     /* Logo */
-    .brand-logo { width: 45px; margin: 0; margin-top: 6px; margin-left: -15px; }
+    .nav-left > a { display: flex; align-items: center; height: 100%; }
+    .brand-logo { width: 45px; display: block; margin: 0 0 0 -15px; }
 
     /* 导航链接 */
     .nav-link { padding: 0; margin: 0; background: transparent; font-size: 1.1rem; font-weight: 400; display: flex; align-items: center; height: 100%; }
