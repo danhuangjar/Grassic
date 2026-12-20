@@ -47,7 +47,7 @@
     <div class="sidebar">
         <div class="nav-left">
             <a href="/ru/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
-            <div class="dropdown"><a href="javascript:void(0);" class="nav-link active">Проект <span style="font-size:0.8em;">▾</span></a><div class="dropdown-content"><a href="/ru/grassicos.html">Grassic OS</a><a href="/ru/grassickeyboard.html">Grassic Keyboard</a></div></div>
+            <div class="dropdown"><button type="button" class="nav-link dropdown-toggle active" aria-haspopup="true" aria-expanded="false" onclick="toggleProject(this)">Проект <span class="caret">▾</span></button><div class="dropdown-content"><a href="/ru/grassicos.html">Grassic OS</a><a href="/ru/grassickeyboard.html">Grassic Keyboard</a></div></div>
         </div>
         <div class="nav-right">
             <div class="auth-area">
@@ -95,6 +95,11 @@
             const open = btn.parentElement.classList.toggle('open');
             btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         };
+        window.toggleProject = (btn) => {
+            const dd = btn.closest('.dropdown');
+            const open = dd.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
         window.toggleLang = (e) => {
             e.preventDefault(); e.stopPropagation();
             const dropdown = e.currentTarget.nextElementSibling;
@@ -102,10 +107,15 @@
             if (dropdown) dropdown.classList.toggle('show');
         };
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle')) {
+            if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle') && !e.target.closest('.dropdown-toggle')) {
                 document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show'));
                 document.getElementById('mobileMenu').classList.remove('active');
                 collapseGroups();
+                document.querySelectorAll('.sidebar .dropdown.open').forEach(el => {
+                    el.classList.remove('open');
+                    const b = el.querySelector('.dropdown-toggle');
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
             }
         });
     </script>
