@@ -35,8 +35,10 @@
         <div class="menu-group">
             <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Проект <span class="caret">▾</span></button>
             <div class="menu-sublist" id="mobileProjects">
-                <a href="/ru/grassicos.html">Grassic OS</a>
-                <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
+                <div class="menu-sublist-inner">
+                    <a href="/ru/grassicos.html">Grassic OS</a>
+                    <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
+                </div>
             </div>
         </div>
         <div class="auth-area" style="margin-top: 15px;">
@@ -106,32 +108,52 @@
     </div>
 
     <script>
-        const collapseGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
-            g.classList.remove('open');
-            const btn = g.querySelector('.menu-group-toggle');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
-        window.toggleMenu = () => {
-            const open = document.getElementById('mobileMenu').classList.toggle('active');
-            if (!open) collapseGroups();
-        };
-        window.toggleGroup = (btn) => {
-            const open = btn.parentElement.classList.toggle('open');
-            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        window.toggleProject = (btn) => {
-            const dd = btn.closest('.dropdown');
-            const open = dd.classList.toggle('open');
-            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        window.toggleLang = (e) => { e.preventDefault(); e.stopPropagation(); const dropdown = e.currentTarget.nextElementSibling; document.querySelectorAll('.lang-dropdown').forEach(el => { if (el !== dropdown) el.classList.remove('show'); }); if (dropdown) dropdown.classList.toggle('show'); };
-        document.addEventListener('click', (e) => { if (!e.target.closest('.lang-trigger') && !e.target.closest('.menu-btn') && !e.target.closest('.menu-group-toggle') && !e.target.closest('.dropdown-toggle')) { document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show')); document.getElementById('mobileMenu').classList.remove('active');
-                collapseGroups();
-                document.querySelectorAll('.sidebar .dropdown.open').forEach(el => {
-                    el.classList.remove('open');
-                    const b = el.querySelector('.dropdown-toggle');
-                    if (b) b.setAttribute('aria-expanded', 'false');
-                }); } });
+        (() => {
+            const closeGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
+                g.classList.remove('open');
+                const b = g.querySelector('.menu-group-toggle');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            const closeDesktop = () => document.querySelectorAll('.sidebar .dropdown.open').forEach(d => {
+                d.classList.remove('open');
+                const b = d.querySelector('.dropdown-toggle');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            const closeLang = () => document.querySelectorAll('.lang-dropdown.show').forEach(el => el.classList.remove('show'));
+            const closeAll = () => { closeGroups(); closeDesktop(); closeLang(); };
+
+            window.toggleMenu = () => {
+                const open = document.getElementById('mobileMenu').classList.toggle('active');
+                if (!open) closeAll();
+            };
+            window.toggleGroup = (btn) => {
+                const g = btn.parentElement, willOpen = !g.classList.contains('open');
+                closeAll();
+                if (willOpen) { g.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+            };
+            window.toggleProject = (btn) => {
+                const d = btn.closest('.dropdown'), willOpen = !d.classList.contains('open');
+                closeAll();
+                if (willOpen) d.classList.add('open');
+                btn.setAttribute('aria-expanded', String(willOpen));
+            };
+            window.toggleLang = (e) => {
+                e.preventDefault(); e.stopPropagation();
+                const el = e.currentTarget.nextElementSibling;
+                const willOpen = !!el && !el.classList.contains('show');
+                closeAll();
+                if (willOpen) el.classList.add('show');
+            };
+
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.lang-trigger, .menu-btn, .menu-group-toggle, .dropdown-toggle')) return;
+                closeAll();
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAll();
+            });
+        })();
     </script>
     <script type="module">
         import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
