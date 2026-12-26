@@ -14,44 +14,14 @@
         <input id="auth-password" type="password" placeholder="Пароль (мин. 6 символов)">
 
         <div class="btn-group">
-            <button class="btn-login" onclick="doLogin()">Войти</button>
-            <button class="btn-register" onclick="doRegister()">Регистрация</button>
+            <button class="btn-login" data-do="login">Войти</button>
+            <button class="btn-register" data-do="register">Регистрация</button>
         </div>
 
-         <div id="email-msg" style="display:none; text-align:center; color:#43961c; margin-bottom:15px; font-weight:bold;"></div>
+         <div id="email-msg"></div>
         <a href="/ru/" class="back-link">&larr; На главную</a>
     </div>
 
-    <script type="module">
-        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
-
-        window.doLogin = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("Заполните все поля.")
-
-            const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-            if (error) alert('Ошибка входа: ' + error.message)
-            else window.location.href = '/ru/' 
-        }
-
-        window.doRegister = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("Заполните все поля.")
-            if (password.length < 6) return alert("Пароль должен быть не менее 6 символов.")
-
-            const { data, error } = await supabase.auth.signUp({ email, password })
-            const msg = document.getElementById('email-msg')
-            if (error) {
-                msg.style.display = 'none'
-                msg.innerText = ''
-                return alert('Ошибка регистрации: ' + error.message)
-            }
-            msg.innerText = 'Письмо с подтверждением отправлено. Проверьте почту.'
-            msg.style.display = 'block'
-        }
-    </script>
+    <script type="module" src="/auth.js"></script>
 </body>
 </html>

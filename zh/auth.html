@@ -14,44 +14,14 @@
         <input id="auth-password" type="password" placeholder="密码（至少 6 位）">
         
         <div class="btn-group">
-            <button class="btn-login" onclick="doLogin()">登录</button>
-            <button class="btn-register" onclick="doRegister()">注册</button>
+            <button class="btn-login" data-do="login">登录</button>
+            <button class="btn-register" data-do="register">注册</button>
         </div>
         
-         <div id="email-msg" style="display:none; text-align:center; color:#43961c; margin-bottom:15px; font-weight:bold;"></div>
+         <div id="email-msg"></div>
         <a href="/zh/" class="back-link">← 返回主页</a>
     </div>
 
-    <script type="module">
-        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
-
-        window.doLogin = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("请填写邮箱和密码。")
-            
-            const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-            if (error) alert('登录失败: ' + error.message)
-            else window.location.href = '/zh/' 
-        }
-
-        window.doRegister = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("请填写邮箱和密码。")
-            if (password.length < 6) return alert("密码至少需要 6 个字符。")
-            
-            const { data, error } = await supabase.auth.signUp({ email, password })
-            const msg = document.getElementById('email-msg')
-            if (error) {
-                msg.style.display = 'none'
-                msg.innerText = ''
-                return alert('注册失败: ' + error.message)
-            }
-            msg.innerText = '验证邮件已发送至您的邮箱，请查收。'
-            msg.style.display = 'block'
-        }
-    </script>
+    <script type="module" src="/auth.js"></script>
 </body>
 </html>

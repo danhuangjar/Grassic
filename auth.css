@@ -91,3 +91,12 @@ button {
 .back-link:hover { 
     color: #43961c; 
 }
+
+/* 原先是 zh/en/ru 三个 auth 页各写一遍的行内样式 */
+#email-msg {
+    display: none;
+    text-align: center;
+    color: #43961c;
+    margin-bottom: 15px;
+    font-weight: bold;
+}

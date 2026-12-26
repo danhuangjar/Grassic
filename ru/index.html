@@ -9,33 +9,25 @@
     <meta property="og:image" content="https://grassic.pages.dev/logo.svg">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
-    <style>
-        .about-section { margin-bottom: 35px; }
-        .about-section h2 { color: #43961c; font-size: 1.3rem; margin-bottom: 15px; border-bottom: 1px dashed #aed581; padding-bottom: 5px; display: inline-block; }
-        .terminal-quote { border-left: 3px solid #43961c; padding-left: 15px; color: #555; font-style: italic; margin: 15px 0; }
-        .contact-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
-        .contact-item span { color: #43961c; font-weight: bold; width: 60px; }
-    </style>
 </head>
 <body>
     <div class="mobile-header">
         <a href="/ru/" class="logo-container"><img src="/logo.svg" alt="Logo" class="mobile-logo"></a>
-        <div class="mobile-actions-wrapper" style="display:flex; align-items:center; gap:15px;">
+        <div class="mobile-actions-wrapper">
             <div class="lang-wrapper">
-                <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
+                <span class="lang-trigger"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/zh/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/en/">English</a>
+                    <a href="/zh/">中文</a>
                 </div>
             </div>
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="menu-btn">☰</button>
         </div>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
         <div class="menu-group">
-            <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects" onclick="toggleGroup(this)">Проект <span class="caret">▾</span></button>
+            <button type="button" class="menu-group-toggle" aria-expanded="false" aria-controls="mobileProjects">Проект <span class="caret">▾</span></button>
             <div class="menu-sublist" id="mobileProjects">
                 <div class="menu-sublist-inner">
                     <a href="/ru/grassicos.html">Grassic OS</a>
@@ -43,10 +35,10 @@
                 </div>
             </div>
         </div>
-        <div class="auth-area" style="margin-top: 15px;">
-            <div id="mobile-auth-buttons"><button onclick="window.location.href='/ru/auth.html'">Войти / Регистрация</button></div>
-            <div id="mobile-user-info" style="display: none;">
-                <span>Привет, <strong id="mobile-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Выйти</button>
+        <div class="auth-area">
+            <div id="mobile-auth-buttons"><button data-auth>Войти / Регистрация</button></div>
+            <div id="mobile-user-info">
+                <span>Привет, <strong id="mobile-user-email"></strong></span><button class="logout-btn" data-signout>Выйти</button>
             </div>
         </div>
     </div>
@@ -55,7 +47,7 @@
         <div class="nav-left">
             <a href="/ru/"><img src="/logo.svg" alt="Logo" class="brand-logo"></a>
             <div class="dropdown">
-                <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleProject(this)">Проект <span class="caret">▾</span></button>
+                <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">Проект <span class="caret">▾</span></button>
                 <div class="dropdown-content">
                     <a href="/ru/grassicos.html">Grassic OS</a>
                     <a href="/ru/grassickeyboard.html">Grassic Keyboard</a>
@@ -64,16 +56,16 @@
         </div>
         <div class="nav-right">
             <div class="auth-area">
-                <div id="pc-auth-buttons"><button onclick="window.location.href='/ru/auth.html'">Войти / Регистрация</button></div>
-                <div id="pc-user-info" style="display: none;">
-                    <span>Привет, <strong id="pc-user-email"></strong></span><button class="logout-btn" onclick="signOut()">Выйти</button>
+                <div id="pc-auth-buttons"><button data-auth>Войти / Регистрация</button></div>
+                <div id="pc-user-info">
+                    <span>Привет, <strong id="pc-user-email"></strong></span><button class="logout-btn" data-signout>Выйти</button>
                 </div>
             </div>
             <div class="sidebar-lang-wrapper">
-                <span class="lang-trigger" onclick="toggleLang(event)"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
+                <span class="lang-trigger"><img src="/language.svg" alt="Language" class="lang-svg-icon"></span>
                 <div class="lang-dropdown">
-                    <a href="/en/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">English</a>
-                    <a href="/zh/" style="border: none; margin: 0; color: #43961c; font-weight: bold;">中文</a>
+                    <a href="/en/">English</a>
+                    <a href="/zh/">中文</a>
                 </div>
             </div>
         </div>
@@ -85,14 +77,14 @@
         </div>
         
         <div class="text-section">
-            <div class="about-section" style="margin-top: 0;">
+            <div class="about-section">
                 <h2>Кто мы</h2>
-                <p style="color:#444;">Grassic — это студия, основанная danhuangjar. Мы ищем единомышленников.</p>
+                <p>Grassic — это студия, основанная danhuangjar. Мы ищем единомышленников.</p>
             </div>
             
             <div class="about-section">
                 <h2>Связаться</h2>
-                <p style="color:#444;">Если вы хотите официально присоединиться к нашей команде разработки, пишите в любое время.</p>
+                <p>Если вы хотите официально присоединиться к нашей команде разработки, пишите в любое время.</p>
                 <div class="contact-list">
                     <div class="contact-item"><span>Email:</span><a href="mailto:grassicstudio@qq.com">grassicstudio@qq.com</a></div>
                     <div class="contact-item"><span>GitHub:</span><a href="https://github.com/danhuangjar" target="_blank">@danhuangjar</a></div>
@@ -101,79 +93,11 @@
 
         </div>
 
-        <div class="footer" style="margin-top: 60px; border-top: 1px solid #aed581; padding-top: 20px; text-align: center;">
+        <div class="footer footer--compact">
             <div class="footer-bottom">&copy; 2026 Grassic. Все права защищены.</div>
         </div>
     </div>
 
-    <script>
-        (() => {
-            const closeGroups = () => document.querySelectorAll('.menu-group.open').forEach(g => {
-                g.classList.remove('open');
-                const b = g.querySelector('.menu-group-toggle');
-                if (b) b.setAttribute('aria-expanded', 'false');
-            });
-            const closeDesktop = () => document.querySelectorAll('.sidebar .dropdown.open').forEach(d => {
-                d.classList.remove('open');
-                const b = d.querySelector('.dropdown-toggle');
-                if (b) b.setAttribute('aria-expanded', 'false');
-            });
-            const closeLang = () => document.querySelectorAll('.lang-dropdown.show').forEach(el => el.classList.remove('show'));
-            const closeAll = () => { closeGroups(); closeDesktop(); closeLang(); };
-
-            window.toggleMenu = () => {
-                const open = document.getElementById('mobileMenu').classList.toggle('active');
-                if (!open) closeAll();
-            };
-            window.toggleGroup = (btn) => {
-                const g = btn.parentElement, willOpen = !g.classList.contains('open');
-                closeAll();
-                if (willOpen) { g.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-            };
-            window.toggleProject = (btn) => {
-                const d = btn.closest('.dropdown'), willOpen = !d.classList.contains('open');
-                closeAll();
-                if (willOpen) d.classList.add('open');
-                btn.setAttribute('aria-expanded', String(willOpen));
-            };
-            window.toggleLang = (e) => {
-                e.preventDefault(); e.stopPropagation();
-                const el = e.currentTarget.nextElementSibling;
-                const willOpen = !!el && !el.classList.contains('show');
-                closeAll();
-                if (willOpen) el.classList.add('show');
-            };
-
-            document.addEventListener('click', (e) => {
-                if (e.target.closest('.lang-trigger, .menu-btn, .menu-group-toggle, .dropdown-toggle')) return;
-                closeAll();
-                document.getElementById('mobileMenu').classList.remove('active');
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeAll();
-            });
-        })();
-    </script>
-    <script type="module">
-        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-        const supabase = createClient('https://eilhhwsbawpvjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
-        window.signOut = async () => { await supabase.auth.signOut(); checkUser(); }
-        async function checkUser() {
-            const { data: { session } } = await supabase.auth.getSession()
-            const isLogged = !!session
-            document.getElementById('pc-auth-buttons').style.display = isLogged ? 'none' : 'block'
-            document.getElementById('mobile-auth-buttons').style.display = isLogged ? 'none' : 'block'
-            if (isLogged) {
-                document.getElementById('pc-user-info').style.display = 'flex'
-                document.getElementById('mobile-user-info').style.display = 'flex'
-                document.getElementById('pc-user-email').textContent = session.user.email
-                document.getElementById('mobile-user-email').textContent = session.user.email
-            } else {
-                document.getElementById('pc-user-info').style.display = 'none'
-                document.getElementById('mobile-user-info').style.display = 'none'
-            }
-        }
-        checkUser()
-    </script>
+    <script type="module" src="/page.js"></script>
 </body>
 </html>

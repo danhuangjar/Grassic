@@ -14,44 +14,14 @@
         <input id="auth-password" type="password" placeholder="Password (min 6 chars)">
 
         <div class="btn-group">
-            <button class="btn-login" onclick="doLogin()">Login</button>
-            <button class="btn-register" onclick="doRegister()">Register</button>
+            <button class="btn-login" data-do="login">Login</button>
+            <button class="btn-register" data-do="register">Register</button>
         </div>
 
-         <div id="email-msg" style="display:none; text-align:center; color:#43961c; margin-bottom:15px; font-weight:bold;"></div>
+         <div id="email-msg"></div>
         <a href="/en/" class="back-link">&larr; Back to Home</a>
     </div>
 
-    <script type="module">
-        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-        const supabase = createClient('https://eilhhwsbawpvfjmtjwbi.supabase.co', 'sb_publishable_b6M1Xyi2aTEH67iH20IcGw_DqLdwbEn')
-
-        window.doLogin = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("Please fill in email and password.")
-
-            const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-            if (error) alert('Login Failed: ' + error.message)
-            else window.location.href = '/en/' 
-        }
-
-        window.doRegister = async () => {
-            const email = document.getElementById('auth-email').value
-            const password = document.getElementById('auth-password').value
-            if (!email || !password) return alert("Please fill in email and password.")
-            if (password.length < 6) return alert("Password must be at least 6 characters.")
-
-            const { data, error } = await supabase.auth.signUp({ email, password })
-            const msg = document.getElementById('email-msg')
-            if (error) {
-                msg.style.display = 'none'
-                msg.innerText = ''
-                return alert('Registration Failed: ' + error.message)
-            }
-            msg.innerText = 'Verification email sent. Please check your inbox.'
-            msg.style.display = 'block'
-        }
-    </script>
+    <script type="module" src="/auth.js"></script>
 </body>
 </html>
